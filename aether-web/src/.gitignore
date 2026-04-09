@@ -1,0 +1,18 @@
+# Ignore heavy React dependencies
+node_modules/
+build/
+.eslintcache
+
+# Ignore Python junk
+__pycache__/
+*.pyc
+temp.py
+
+# Ignore C++ compiled files
+*.exe
+*.o
+temp.cpp
+temp.exe
+
+# Ignore Environment variables
+.env

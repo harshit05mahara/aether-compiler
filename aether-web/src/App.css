@@ -1,0 +1,72 @@
+/* =========================================================
+   THEME COLORS: Change these variables to your specific colors!
+   ========================================================= */
+:root {
+  --app-background: linear-gradient(135deg, #09090e 0%, #161625 100%); 
+  --panel-bg: rgba(20, 20, 30, 0.6); 
+  --header-bg: rgba(10, 10, 15, 0.95);
+  --border-color: #2d2d3f;
+  
+  --accent-color: #00e5ff; 
+  --accent-glow: 0 0 15px rgba(0, 229, 255, 0.4);
+  
+  --text-main: #e0e0e0;
+  --text-muted: #7b7b93;
+  --terminal-text: #00ff88;
+}
+
+body { margin: 0; padding: 0; background: var(--app-background); font-family: 'Segoe UI', Tahoma, sans-serif; color: var(--text-main); }
+
+/* NEW: Global Container and Top Header */
+.app-container { display: flex; flex-direction: column; height: 100vh; width: 100vw; overflow: hidden; }
+.app-header { height: 35px; background: var(--header-bg); border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: bold; letter-spacing: 3px; color: var(--accent-color); text-shadow: var(--accent-glow); z-index: 20; box-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+.app-logo { margin-right: 8px; font-size: 15px; }
+
+.vscode-layout { display: flex; flex: 1; overflow: hidden; backdrop-filter: blur(10px); }
+
+/* SIDEBAR */
+.sidebar { background-color: var(--panel-bg); display: flex; flex-direction: column; z-index: 10; flex-shrink: 0; }
+.sidebar-header { padding: 15px; font-size: 11px; letter-spacing: 2px; color: var(--accent-color); font-weight: bold; }
+.new-file-btn { background: transparent; border: 1px solid var(--border-color); color: var(--text-main); margin: 0 10px 10px 10px; padding: 8px; cursor: pointer; border-radius: 4px; transition: all 0.3s ease; }
+.new-file-btn:hover { background: rgba(255,255,255,0.05); border-color: var(--accent-color); box-shadow: var(--accent-glow); }
+.file-list { flex: 1; overflow-y: auto; }
+
+/* File Item & Delete Button */
+.file-item { padding: 8px 15px; cursor: pointer; font-size: 14px; user-select: none; display: flex; justify-content: space-between; align-items: center; transition: background 0.2s; border-left: 3px solid transparent; white-space: nowrap; overflow: hidden; }
+.file-item:hover { background-color: rgba(255,255,255,0.03); }
+.file-item.active { background-color: rgba(255,255,255,0.05); color: #fff; border-left: 3px solid var(--accent-color); background: linear-gradient(90deg, rgba(0, 229, 255, 0.1) 0%, transparent 100%); }
+.delete-file-btn { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 12px; padding: 2px 6px; border-radius: 3px; opacity: 0; transition: all 0.2s; }
+.file-item:hover .delete-file-btn { opacity: 1; }
+.delete-file-btn:hover { color: #ff5555; background: rgba(255,85,85,0.15); box-shadow: 0 0 8px rgba(255,85,85,0.4); }
+
+/* === NEW: SIDEBAR VERTICAL RESIZER === */
+.sidebar-resizer { width: 5px; background-color: var(--border-color); cursor: ew-resize; transition: background-color 0.2s, box-shadow 0.2s; z-index: 15; flex-shrink: 0; }
+.sidebar-resizer:hover, .sidebar-resizer:active { background-color: var(--accent-color); box-shadow: var(--accent-glow); }
+
+/* WORKSPACE (Right Side) */
+.workspace { flex: 1; display: flex; flex-direction: column; background: transparent; min-width: 0; }
+.top-bar { height: 45px; background-color: rgba(15, 15, 20, 0.6); display: flex; justify-content: space-between; align-items: center; padding: 0 20px; border-bottom: 1px solid var(--border-color); }
+.active-tab { color: #fff; font-size: 14px; background: var(--panel-bg); padding: 13px 20px; border-top: 2px solid var(--accent-color); box-shadow: inset 0 5px 10px rgba(0,0,0,0.2); }
+.run-btn { background-color: transparent; color: var(--accent-color); border: 1px solid var(--accent-color); padding: 6px 18px; border-radius: 4px; cursor: pointer; font-weight: bold; transition: all 0.3s; letter-spacing: 1px; }
+.run-btn:hover { background-color: var(--accent-color); color: #000; box-shadow: var(--accent-glow); }
+
+/* EDITOR */
+.editor-container { flex: 1; display: flex; overflow: hidden; }
+.code-editor { flex: 1; background-color: rgba(0,0,0,0.2); color: var(--text-main); font-family: 'Courier New', Courier, monospace; font-size: 16px; padding: 20px; border: none; outline: none; resize: none; width: 100%; line-height: 1.5; }
+
+/* TERMINAL HORIZONTAL RESIZER */
+.resizer { height: 5px; background-color: var(--border-color); cursor: ns-resize; transition: background-color 0.2s, box-shadow 0.2s; z-index: 5; flex-shrink: 0; }
+.resizer:hover, .resizer:active { background-color: var(--accent-color); box-shadow: var(--accent-glow); }
+
+/* BOTTOM PANEL (The 5 Outputs) */
+.bottom-panel { display: flex; flex-direction: row; background-color: var(--panel-bg); min-height: 0; box-shadow: 0 -5px 20px rgba(0,0,0,0.3); }
+.output-box { flex: 1; border-right: 1px solid var(--border-color); display: flex; flex-direction: column; overflow: hidden; min-width: 0; }
+.output-box:last-child { border-right: none; }
+
+.output-title { font-size: 10px; color: var(--text-muted); letter-spacing: 1px; padding: 8px 12px; border-bottom: 1px solid var(--border-color); background: rgba(10,10,15,0.8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; text-transform: uppercase; }
+.terminal-title { display: flex; justify-content: space-between; align-items: center; padding-right: 15px; border-top: 2px solid var(--text-muted); }
+.clear-btn { cursor: pointer; color: var(--text-muted); font-size: 10px; text-transform: uppercase; transition: color 0.2s; border: 1px solid transparent; padding: 2px 5px; border-radius: 3px; }
+.clear-btn:hover { color: #fff; border-color: var(--text-muted); }
+
+.output-box pre { margin: 0; padding: 15px; font-family: 'Courier New', Courier, monospace; font-size: 13px; color: var(--text-main); overflow-y: auto; flex: 1; white-space: pre-wrap; word-wrap: break-word; line-height: 1.4; }
+.terminal-box pre { color: var(--terminal-text); text-shadow: 0 0 5px rgba(0, 255, 136, 0.2); }
